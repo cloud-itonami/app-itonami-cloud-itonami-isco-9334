@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9334
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.retailmerchandisingrestocking.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9334")
+  (:iri-base "https://itonami.cloud/ns/retail-merchandising-restocking#")
+
+  (class :retail-merchandising-restocking/ShelfPlanogram
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-merchandising-restocking/DomainGovernedArtifact])
+    (:primary-key :retail-merchandising-restocking/entityId)
+    (:required [:retail-merchandising-restocking/entityId :retail-merchandising-restocking/sectionCode :retail-merchandising-restocking/facingsPerSlot :retail-merchandising-restocking/lastUpdated :retail-merchandising-restocking/isActive])
+    (:invariant "A ShelfComplianceRecord with hasCriticalDeviation=true must not be linked to a RestockingTask with isCompleted=true until the deviation is r")
+    (:meaning "Hard invariant enforced by the governor to prevent shelf sections from falling below minimum compliance thresholds."))
+
+  (class :retail-merchandising-restocking/RestockingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-merchandising-restocking/DomainGovernedArtifact])
+    (:primary-key :retail-merchandising-restocking/entityId)
+    (:required [:retail-merchandising-restocking/entityId :retail-merchandising-restocking/skuCode :retail-merchandising-restocking/quantityRequired :retail-merchandising-restocking/priority :retail-merchandising-restocking/isCompleted])
+    (:invariant "MerchandisingActorState.transitionCount must be non-negative and currentNode must always be a valid state-graph node.")
+    (:meaning "Ensures the merchandising actor state graph transitions follow the defined DAG without cycles or backward jumps except through explicit hold"))
+
+  (class :retail-merchandising-restocking/ShelfComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-merchandising-restocking/DomainGovernedArtifact])
+    (:primary-key :retail-merchandising-restocking/entityId)
+    (:required [:retail-merchandising-restocking/entityId :retail-merchandising-restocking/scanTimestamp :retail-merchandising-restocking/complianceScore :retail-merchandising-restocking/deviationCount :retail-merchandising-restocking/hasCriticalDeviation])
+    (:invariant "If an active GovernorPolicy exists with thresholdValue > 0, then no linked RestockingTask may have isCompleted=true while the corresponding")
+    (:meaning "Guarantees that no RestockingTask is committed while any active GovernorPolicy with policyType=hard-invariant is in violation."))
+
+  (class :retail-merchandising-restocking/MerchandisingActorState
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-merchandising-restocking/DomainGovernedArtifact])
+    (:primary-key :retail-merchandising-restocking/entityId)
+    (:required [:retail-merchandising-restocking/entityId :retail-merchandising-restocking/currentNode :retail-merchandising-restocking/isEscalated :retail-merchandising-restocking/isOnHold :retail-merchandising-restocking/lastTransition :retail-merchandising-restocking/transitionCount])
+    (:invariant "Every ShelfComplianceRecord must be linked to exactly one InventoryScanSession, and that session must have either endedAt set or isAborted=t")
+    (:meaning "Ensures that an InventoryScanSession either completes fully or is marked as aborted, never leaving partial compliance records without a sess"))
+
+  (class :retail-merchandising-restocking/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-merchandising-restocking/DomainGovernedArtifact])
+    (:primary-key :retail-merchandising-restocking/entityId)
+    (:required [:retail-merchandising-restocking/entityId :retail-merchandising-restocking/policyType :retail-merchandising-restocking/thresholdValue :retail-merchandising-restocking/isActive :retail-merchandising-restocking/enforcedSince])
+    (:invariant "A RestockingTask may only be linked to a ShelfPlanogram where isActive=true at the time of task creation.")
+    (:meaning "Prevents restocking tasks from being generated against a deactivated planogram, ensuring only the current active layout drives replenishment"))
+
+  (class :retail-merchandising-restocking/InventoryScanSession
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-merchandising-restocking/DomainGovernedArtifact])
+    (:primary-key :retail-merchandising-restocking/entityId)
+    (:required [:retail-merchandising-restocking/entityId :retail-merchandising-restocking/robotId :retail-merchandising-restocking/startedAt :retail-merchandising-restocking/endedAt :retail-merchandising-restocking/sectionsScanned :retail-merchandising-restocking/isAborted])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A session record for a robotic inventory-scanning pass across one or more shelf sections, producing compliance records."))
+
+  (relation :retail-merchandising-restocking/planogramGovernsSection
+    (:from :retail-merchandising-restocking/ShelfPlanogram)
+    (:to :retail-merchandising-restocking/RestockingTask)
+    (:foreign-key :retail-merchandising-restocking/entityId))
+
+  (relation :retail-merchandising-restocking/scanSessionProducesCompliance
+    (:from :retail-merchandising-restocking/InventoryScanSession)
+    (:to :retail-merchandising-restocking/ShelfComplianceRecord)
+    (:foreign-key :retail-merchandising-restocking/entityId))
+
+  (relation :retail-merchandising-restocking/actorStateDrivesTask
+    (:from :retail-merchandising-restocking/MerchandisingActorState)
+    (:to :retail-merchandising-restocking/RestockingTask)
+    (:foreign-key :retail-merchandising-restocking/entityId))
+
+  (relation :retail-merchandising-restocking/governorPolicyGatesActor
+    (:from :retail-merchandising-restocking/GovernorPolicy)
+    (:to :retail-merchandising-restocking/MerchandisingActorState)
+    (:foreign-key :retail-merchandising-restocking/entityId))
+
+  (relation :retail-merchandising-restocking/complianceRecordTriggersTask
+    (:from :retail-merchandising-restocking/ShelfComplianceRecord)
+    (:to :retail-merchandising-restocking/RestockingTask)
+    (:foreign-key :retail-merchandising-restocking/entityId))
+
+  (action :retail-merchandising-restocking/generate-restocking-task
+    (:target :retail-merchandising-restocking/RestockingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new restocking task from a shelf compliance deviation, assigning SKU, quantity, and priority based on the planogram and current shelf state."))
+
+  (action :retail-merchandising-restocking/record-shelf-scan
+    (:target :retail-merchandising-restocking/ShelfComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a completed inventory scan result including compliance score, deviation count, and critical-deviation flag for a shelf section."))
+
+  (action :retail-merchandising-restocking/transition-actor-state
+    (:target :retail-merchandising-restocking/MerchandisingActorState)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the merchandising actor state graph to the next node (intake, advise, govern, decide, commit, hold, or request-approval) and records the transition timestamp."))
+
+  (action :retail-merchandising-restocking/activate-governor-policy
+    (:target :retail-merchandising-restocking/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or updates a governor policy rule, setting its threshold value and marking it as active for enforcement against the merchandising actor."))
+
+  (action :retail-merchandising-restocking/start-scan-session
+    (:target :retail-merchandising-restocking/InventoryScanSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new robotic inventory-scanning session, assigning a robot identifier and recording the start timestamp."))
+
+  (action :retail-merchandising-restocking/escalate-for-approval
+    (:target :retail-merchandising-restocking/MerchandisingActorState)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags the merchandising actor state as escalated, triggering a human-in-the-loop interrupt for approval of a pending decision."))
+
+)

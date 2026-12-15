@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-933-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco9334",
+  "ontologySha256": "4f86bf807ed86050ebd70decbdff182e0fefc8deeb08ccee2677c4696ab26d0e",
+  "ontologyMetadataSha256": "25dc98b6f31eec31d7d5fb7554a2f00a8107dd783d36c33e30166b3b28c75f1b",
+  "sdkTreeSha256": "ad1a6e5bb61885284f18e103d4707c5c18c0b9844b77d7588a4b1496d8e8838b",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "380b7e1223fed118b0992b460871c8a9f3b31061e51958328226f0787b6beb19"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "27a1ae0b0adb7f8248ceda0fb1ed5ebdb64d1c45cec14cf149944f30e4f50f38"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e60cb221456846eddb455083357de4da1940a88b943b023102efda89092f1b11"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGovernorPolicy.ts",
+      "sha256": "fc29a266ad7c337ae9bf38c3e33fd3a3c7788d35193c3c7f6bb48d14b90ef812"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateForApproval.ts",
+      "sha256": "3442946e8e87df051a7244e0015a6be36f3fef8053f3c6a0bef5ac67cf3f6fc8"
+    },
+    {
+      "path": "sdk/ontology/actions/generateRestockingTask.ts",
+      "sha256": "429f70582dca19965ea35c2c7f78d967e6410db6983466798c38b579b4166d69"
+    },
+    {
+      "path": "sdk/ontology/actions/recordShelfScan.ts",
+      "sha256": "b8473aab982828d987ce04241cc42321f7af655734bb89a860f6b3f8dd9a5e5e"
+    },
+    {
+      "path": "sdk/ontology/actions/startScanSession.ts",
+      "sha256": "873432caf17ff4d4e17cfa81af971efa2da603e8fb308d8fb4297857471e55d4"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionActorState.ts",
+      "sha256": "6123945ac3d9481c44ae2e4b10f177a3da6b73148ceda7fc0f8b3147501d90f6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d2a4eae574d6a4e1dd8e22d183686bbc400726263a23da8a1f1f98e256fc4686"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dbb80fd5598bb4b9be62d1eb802f81270356d101d2fdc7508aca6cc929df387a"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "dee82d7ac3e3c74baaa798330b0d2061983a5eb9abf458e75d65e2d1b61eef92"
+    },
+    {
+      "path": "sdk/ontology/objects/InventoryScanSession.ts",
+      "sha256": "2a5324db72a47cd872259bf7bd8eb0a1defe348879a09fdddc982c30d0693d1f"
+    },
+    {
+      "path": "sdk/ontology/objects/MerchandisingActorState.ts",
+      "sha256": "73b8dda05c793b6fd2f4e186fd1152f51ea79bb5f5b7048d9e19970c55c2d6aa"
+    },
+    {
+      "path": "sdk/ontology/objects/RestockingTask.ts",
+      "sha256": "49df934a356e23031ea28ea010893b19462201a6fdbd3d5023aa8833fe070770"
+    },
+    {
+      "path": "sdk/ontology/objects/ShelfComplianceRecord.ts",
+      "sha256": "582a975fd4a3927b8217edb43f15c9c83ae315dda3af313a8e7066d097ecf9d9"
+    },
+    {
+      "path": "sdk/ontology/objects/ShelfPlanogram.ts",
+      "sha256": "282b6770a05f3fca972353f4c16134b6a0c98d7e3bd253a224f57f7e0e657e21"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
