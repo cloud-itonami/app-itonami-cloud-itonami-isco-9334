@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RestockingTask } from './RestockingTask.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Isco9334SchemeEntry } from './Isco9334SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MerchandisingActorState {
+export namespace Isco9334Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentNode'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'isOnHold'
-    | 'lastTransition'
-    | 'transitionCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly enforcingPolicy: $SingleLinkAccessor<GovernorPolicy>;
-    readonly generatedTasks: RestockingTask.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9334SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace MerchandisingActorState {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentNode'
-     */
-    readonly currentNode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace MerchandisingActorState {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOnHold'
+     *   display name: 'ReceiptId'
      */
-    readonly isOnHold: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LastTransition'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastTransition: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransitionCount'
+     *   display name: 'RootCid'
      */
-    readonly transitionCount: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace MerchandisingActorState {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MerchandisingActorState, MerchandisingActorState.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9334Receipt, Isco9334Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MerchandisingActorState.Props = keyof MerchandisingActorState.Props,
-  > = $Osdk.Instance<MerchandisingActorState, OPTIONS, K>;
+    K extends keyof Isco9334Receipt.Props = keyof Isco9334Receipt.Props,
+  > = $Osdk.Instance<Isco9334Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MerchandisingActorState.Props = keyof MerchandisingActorState.Props,
+    K extends keyof Isco9334Receipt.Props = keyof Isco9334Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MerchandisingActorState extends $ObjectTypeDefinition {
+export interface Isco9334Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MerchandisingActorState';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco9334Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MerchandisingActorState.ObjectSet;
-    props: MerchandisingActorState.Props;
-    linksType: MerchandisingActorState.Links;
-    strictProps: MerchandisingActorState.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MerchandisingActorState';
-    description: 'The current state of the RetailMerchandisingActor state graph, tracking which node (intake, advise, govern, decide, commit, hold, request-approval) the actor is in.';
-    displayName: 'Merchandising Actor State';
+    objectSet: Isco9334Receipt.ObjectSet;
+    props: Isco9334Receipt.Props;
+    linksType: Isco9334Receipt.Links;
+    strictProps: Isco9334Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9334Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9334.';
+    displayName: 'ISCO-9334 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface MerchandisingActorState extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcingPolicy: $ObjectMetadata.Link<GovernorPolicy, false>;
-      generatedTasks: $ObjectMetadata.Link<RestockingTask, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco9334SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface MerchandisingActorState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentNode'
-       */
-      currentNode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface MerchandisingActorState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'OntologyVerificationState'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOnHold'
+       *   display name: 'ReceiptId'
        */
-      isOnHold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastTransition'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastTransition: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransitionCount'
+       *   display name: 'RootCid'
        */
-      transitionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface MerchandisingActorState extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MerchandisingActorState';
+    rid: 'ri.Isco9334Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MerchandisingActorState = {
+export const Isco9334Receipt = {
   type: 'object',
-  apiName: 'MerchandisingActorState',
+  apiName: 'Isco9334Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MerchandisingActorState',
+    rid: 'ri.Isco9334Receipt',
   },
-} satisfies MerchandisingActorState & { internalDoNotUseMetadata: { rid: string } } as MerchandisingActorState;
+} satisfies Isco9334Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9334Receipt;
