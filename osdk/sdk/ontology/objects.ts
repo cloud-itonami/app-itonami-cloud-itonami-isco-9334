@@ -1,6 +1,6 @@
-export { GovernorPolicy } from './objects/GovernorPolicy.js';
-export { InventoryScanSession } from './objects/InventoryScanSession.js';
-export { MerchandisingActorState } from './objects/MerchandisingActorState.js';
-export { RestockingTask } from './objects/RestockingTask.js';
-export { ShelfComplianceRecord } from './objects/ShelfComplianceRecord.js';
-export { ShelfPlanogram } from './objects/ShelfPlanogram.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco9334ConceptNode } from './objects/Isco9334ConceptNode.js';
+export { Isco9334CrosswalkEdge } from './objects/Isco9334CrosswalkEdge.js';
+export { Isco9334Receipt } from './objects/Isco9334Receipt.js';
+export { Isco9334SchemeEntry } from './objects/Isco9334SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

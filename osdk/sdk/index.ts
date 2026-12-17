@@ -1,23 +1,16 @@
-export {
-  activateGovernorPolicy,
-  escalateForApproval,
-  generateRestockingTask,
-  recordShelfScan,
-  startScanSession,
-  transitionActorState,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  GovernorPolicy,
-  InventoryScanSession,
-  MerchandisingActorState,
-  RestockingTask,
-  ShelfComplianceRecord,
-  ShelfPlanogram,
+  RepositoryAnchor,
+  Isco9334ConceptNode,
+  Isco9334CrosswalkEdge,
+  Isco9334Receipt,
+  Isco9334SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
